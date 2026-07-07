@@ -20,6 +20,10 @@ if ($action === 'saisirAdresses') {
     $controleur->validerCommande();
 } elseif ($action === 'confirmerCommande') {
     $controleur->confirmerCommande();
+} elseif ($action === 'notificationChauffeur') {
+    $controleur->notificationChauffeur();
+} elseif ($action === 'accepterCourse') {
+    $controleur->accepterCourse();
 } else {
     header('Location: index.php?action=saisirAdresses');
     exit;

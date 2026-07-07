@@ -75,4 +75,28 @@ class CourseControleur {
 
         require_once __DIR__ . '/../views/confirmation.php';
     }
+
+    public function notificationChauffeur() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+
+        require_once __DIR__ . '/../views/notificationChauffeur.php';
+    }
+
+    public function accepterCourse() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        echo "Course acceptée temporairement";
+    }
 }
