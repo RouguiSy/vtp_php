@@ -162,4 +162,25 @@ class CourseControleur {
         header('Location: index.php?action=suiviChauffeur&id=' . $courseId);
         exit;
     }
+
+    public function terminerCourse() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+
+        if ($course['statut'] !== 'En cours') {
+            header('Location: index.php?action=suiviChauffeur&id=' . $courseId);
+            exit;
+        }
+
+        $_SESSION['courses'][$courseId]['statut'] = 'Fin signalée';
+
+        header('Location: index.php?action=suiviChauffeur&id=' . $courseId);
+        exit;
+    }
 }

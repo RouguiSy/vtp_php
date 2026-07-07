@@ -30,6 +30,8 @@ if ($action === 'saisirAdresses') {
     $controleur->suiviChauffeur();
 } elseif ($action === 'demarrerCourse') {
     $controleur->demarrerCourse();
+} elseif ($action === 'terminerCourse') {
+    $controleur->terminerCourse();
 } else {
     header('Location: index.php?action=saisirAdresses');
     exit;
