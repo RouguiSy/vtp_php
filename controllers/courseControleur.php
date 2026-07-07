@@ -106,6 +106,10 @@ class CourseControleur {
             return;
         }
 
-        echo "Course disponible et acceptée temporairement";
+        require_once __DIR__ . '/../models/courseModele.php';
+        $modele = new CourseModele();
+        $modele->affecterChauffeur($courseId, 'Jean-Marc', '+33 6 12 34 56 78', 'Tesla Model 3 Noire (AB-123-CD)');
+
+        echo "Course acceptée par Jean-Marc. Statut mis à jour.";
     }
 }

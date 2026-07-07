@@ -24,4 +24,19 @@ class CourseModele {
 
         return $courseId;
     }
+
+    public function affecterChauffeur($courseId, $chauffeurNom, $chauffeurTelephone, $vehiculeDetails) {
+        if (!isset($_SESSION['courses'][$courseId])) {
+            return false;
+        }
+
+        $_SESSION['courses'][$courseId]['statut'] = 'Chauffeur en route';
+        $_SESSION['courses'][$courseId]['chauffeur'] = [
+            'nom' => $chauffeurNom,
+            'telephone' => $chauffeurTelephone,
+            'vehicule' => $vehiculeDetails
+        ];
+
+        return true;
+    }
 }
