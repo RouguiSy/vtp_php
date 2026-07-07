@@ -51,6 +51,28 @@ class CourseControleur {
             exit;
         }
 
-        echo "Validation réussie";
+        require_once __DIR__ . '/../models/courseModele.php';
+        $modele = new CourseModele();
+        $courseId = $modele->enregistrerCourse($adresseDepart, $adresseArrivee, $distance, $prixEstime);
+
+        unset($_SESSION['commandeEnCours']);
+        $_SESSION['derniereCourseId'] = $courseId;
+
+        header('Location: index.php?action=confirmerCommande');
+        exit;
+    }
+
+    public function confirmerCommande() {
+        $courseId = $_SESSION['derniereCourseId'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+        $toutesLesCourses = $_SESSION['courses'];
+
+        require_once __DIR__ . '/../views/confirmation.php';
     }
 }
