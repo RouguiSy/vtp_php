@@ -1,0 +1,57 @@
+@startuml Séquence - Accepter une course
+
+actor Chauffeur
+
+control "Front Controller" as FC
+control "ChauffeurController" as CC
+participant "VueChauffeur" as Vue
+boundary "ChauffeurModel" as ChM
+participant "CourseModel" as CM
+participant "tableau global" as BD
+entity "SystemeNotification" as SN
+
+
+== Réception proposition ==
+
+SN -> Vue : afficher_notification_course()
+
+Chauffeur -> Vue : accepter_course()
+
+Vue -> FC : envoyer_requete(action="accepter_course")
+
+
+== Vérification disponibilité ==
+
+FC -> CC : traiter_acceptation()
+
+CC -> CM : verifier_statut_course(idCourse)
+
+CM -> BD : rechercher_course()
+
+BD --> CM : statut="En recherche"
+
+
+== Association chauffeur ==
+
+CC -> CM : affecter_chauffeur(idChauffeur)
+
+CM -> BD : update_course(statut="Chauffeur en route")
+
+
+BD --> CM : modification_ok
+
+
+== Notification passager ==
+
+CC -> SN : notifier_passager(chauffeur, vehicule)
+
+
+SN --> Passager : informations_chauffeur
+
+
+CC -> Vue : afficher_confirmation()
+
+Vue --> Chauffeur : course_acceptee()
+
+
+@enduml

@@ -1,0 +1,97 @@
+@startuml Diagramme de classe 
+
+skinparam classAttributeIconSize 0
+
+
+class Utilisateur {
+    id 
+    nom 
+    prenom 
+    telephone 
+    email 
+    motDePasse 
+    
+}
+
+class Passager {
+    nomUtilisateur
+}
+
+class Chauffeur {
+    numeroPermis 
+    statut 
+}
+
+
+Utilisateur <|-- Passager
+Utilisateur <|-- Chauffeur
+
+
+class Course {
+    idCourse 
+    pointDepart 
+    pointArrivee 
+    dateCourse 
+    prixEstime 
+    statut  
+
+}
+
+
+Passager "1" --> "*" Course : commande
+Chauffeur "1" --> "*" Course : effectue
+
+
+
+class Paiement {
+    idPaiement 
+    montant 
+    datePaiement 
+    methode 
+    statut 
+    
+}
+
+
+Course "1" --> "1" Paiement : possède
+
+
+
+
+class Evaluation {
+    idEvaluation 
+    note 
+    commentaire 
+    dateEvaluation 
+
+}
+
+
+Passager "1" --> "*" Evaluation : donne
+Chauffeur "1" --> "*" Evaluation : recoit
+Course "1" --> "0..1" Evaluation : genere
+
+
+class Historique {
+    idHistorique : int
+    
+}
+
+
+Passager "1" --> "1" Historique
+
+
+
+
+class Vehicule {
+    idVehicule 
+    marque 
+    modele 
+    immatriculation 
+}
+
+
+Chauffeur "1" --> "1" Vehicule
+
+
+@enduml

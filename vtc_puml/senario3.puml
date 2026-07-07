@@ -1,0 +1,67 @@
+@startuml Séquence - Démarrer et Terminer une course
+
+actor Chauffeur
+
+control "Front Controller" as FC
+control "CourseController" as CC
+boundary "VueChauffeur" as Vue
+participant "CourseModel" as CM
+entity "PaiementModel" as PaM
+participant "tableau global" as BD
+
+
+== Démarrage course ==
+
+
+Chauffeur -> Vue : signaler_depart()
+
+Vue -> FC : action="demarrer_course"
+
+
+FC -> CC : demarrer_course()
+
+
+CC -> CM : changer_statut("En cours")
+
+
+CM -> BD : update_course()
+
+BD --> CM : OK
+
+
+== Fin de course ==
+
+
+Chauffeur -> Vue : terminer_course()
+
+Vue -> FC : action="terminer_course"
+
+
+FC -> CC : terminer_course()
+
+
+CC -> CM : changer_statut("Terminée")
+
+
+CC -> CM : calculer_montant_final()
+
+
+CM --> CC : montant_final
+
+
+== Facturation ==
+
+
+CC -> PaM : creer_facture(montant)
+
+PaM -> BD : enregistrer_facture()
+
+BD --> PaM : facture_creee
+
+
+CC -> Vue : afficher_fin_course()
+
+Vue --> Chauffeur : course_terminee()
+
+
+@enduml

@@ -1,0 +1,78 @@
+@startuml Séquence - Payer une course
+
+actor Passager
+
+control "Front Controller" as FC
+control "PaiementController" as PC
+participant "VuePaiement" as Vue
+boundary "PaiementModel" as PaM
+participant "CourseModel" as CM
+entity "SystemeBancaire" as Banque
+entity "SystemeNotification" as SN
+participant "Base de données" as BD
+
+
+== Demande paiement ==
+
+
+Passager -> Vue : cliquer_payer_course()
+
+Vue -> FC : envoyer_requete(action="payer")
+
+
+FC -> PC : traiter_paiement()
+
+
+== Récupération montant ==
+
+
+PC -> CM : get_course(idCourse)
+
+CM -> BD : rechercher_course()
+
+BD --> CM : montant_final
+
+
+CM --> PC : montant
+
+
+== Paiement bancaire ==
+
+
+PC -> PaM : creer_paiement(montant)
+
+
+PC -> Banque : effectuer_transaction(montant, carte)
+
+
+Banque --> PC : paiement_valide
+
+
+== Enregistrement ==
+
+
+PC -> PaM : enregistrer_paiement(statut="Payé")
+
+
+PaM -> BD : save(paiement)
+
+
+BD --> PaM : OK
+
+
+== Reçu et évaluation ==
+
+
+PC -> SN : envoyer_recu(passager)
+
+
+SN --> Passager : reçu_numerique
+
+
+PC -> Vue : demander_evaluation()
+
+
+Vue --> Passager : evaluer_chauffeur()
+
+
+@enduml

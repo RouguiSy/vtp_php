@@ -1,0 +1,68 @@
+@startuml Séquence - Commander une course
+
+actor Passager
+
+control "Front Controller" as FC
+control "CourseController" as CC
+participant "VueCommandeCourse" as Vue
+boundary "PassagerModel" as PM
+participant "CourseModel" as CM
+entity "SystemeGPS" as GPS
+participant "Tableau global" as BD
+entity "SystemeNotification" as SN
+
+
+== 1. Saisie des adresses ==
+
+Passager -> Vue : saisir_adresse_depart_arrivee()
+Vue -> FC : envoyer_requete(action="commander_course")
+
+FC -> CC : traiter_commande()
+
+
+== 2. Calcul distance et prix ==
+
+CC -> GPS : calculer_distance(depart, arrivee)
+
+GPS --> CC : distance
+
+CC -> CM : calculer_prix(distance)
+
+CM --> CC : prix_estime
+
+
+== 3. Validation commande ==
+
+CC -> Vue : afficher_prix(prix_estime)
+
+Passager -> Vue : valider_commande()
+
+Vue -> FC : confirmer_course()
+
+
+== 4. Enregistrement course ==
+
+FC -> CC : creer_course()
+
+CC -> CM : enregistrer_course(statut="En recherche")
+
+CM -> BD : save(course)
+
+BD --> CM : course_enregistree
+
+CM --> CC : confirmation
+
+
+== 5. Notification chauffeurs ==
+
+CC -> SN : notifier_chauffeurs_proches(course)
+
+SN --> Chauffeur : proposition_course
+
+
+CC -> Vue : afficher_confirmation()
+
+Vue --> Passager : course_en_recherche()
+
+
+@enduml

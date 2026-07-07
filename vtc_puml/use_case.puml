@@ -1,0 +1,54 @@
+@startuml use case
+left to right direction
+skinparam packageStyle rectangle
+
+actor Passager
+actor Chauffeur
+actor "Systeme Bancaire" as Banque
+actor "Systeme GPS" as GPS
+
+rectangle "system de location de vehicules" {
+
+    usecase "S'authentifier" as S
+    usecase "Commander course" as CC
+    usecase "Payer course" as PC
+    usecase "Effectuer paiement" as EP
+    usecase "Evaluer chauffeur" as EC
+    usecase "Consulter historique" as CH
+    usecase "Recevoir proposition" as RP
+    usecase "Accepter course" as AC
+    usecase "Ignorer course" as IC
+    usecase "Demarrer course" as DC
+    usecase "Terminer course" as TC
+    usecase "Consulter recap" as CR
+}
+
+Passager --> CC
+CC ..> S : <<includ>>
+Passager --> CH
+CH ..> S : <<includ>>
+PC ..> S : <<includ>>
+CC <.. EC : <<extend>>
+CC ..> PC : <<includ>>
+PC ..> EP : <<includ>>
+
+
+Chauffeur --> RP
+RP <.. AC : <<exdende>>
+RP <.. IC : <<exdende>>
+Chauffeur --> TC
+Chauffeur --> DC
+Chauffeur --> CR
+RP ..> S : <<includ>>
+CR ..> S : <<includ>>
+DC ..> S : <<includ>>
+TC ..> S : <<includ>>
+
+EP <-- Banque
+RP <-- GPS
+
+
+
+
+
+@enduml
