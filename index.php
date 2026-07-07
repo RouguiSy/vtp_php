@@ -14,6 +14,8 @@ $controleur = new CourseControleur();
 
 if ($action === 'saisirAdresses') {
     $controleur->saisirAdresses();
+} elseif ($action === 'calculerEstimation') {
+    $controleur->calculerEstimation();
 } else {
     header('Location: index.php?action=saisirAdresses');
     exit;
