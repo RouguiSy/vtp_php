@@ -39,4 +39,14 @@ class CourseModele {
 
         return true;
     }
+
+    public function demarrerCourse($courseId) {
+        if (!isset($_SESSION['courses'][$courseId])) {
+            return false;
+        }
+
+        $_SESSION['courses'][$courseId]['statut'] = 'En cours';
+
+        return true;
+    }
 }

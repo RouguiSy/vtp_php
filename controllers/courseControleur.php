@@ -126,4 +126,40 @@ class CourseControleur {
 
         require_once __DIR__ . '/../views/suiviCourse.php';
     }
+
+    public function suiviChauffeur() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+
+        require_once __DIR__ . '/../views/suiviChauffeur.php';
+    }
+
+    public function demarrerCourse() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+
+        if ($course['statut'] !== 'Chauffeur en route') {
+            header('Location: index.php?action=suiviChauffeur&id=' . $courseId);
+            exit;
+        }
+
+        require_once __DIR__ . '/../models/courseModele.php';
+        $modele = new CourseModele();
+        $modele->demarrerCourse($courseId);
+
+        header('Location: index.php?action=suiviChauffeur&id=' . $courseId);
+        exit;
+    }
 }
