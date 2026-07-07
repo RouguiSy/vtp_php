@@ -110,6 +110,20 @@ class CourseControleur {
         $modele = new CourseModele();
         $modele->affecterChauffeur($courseId, 'Jean-Marc', '+33 6 12 34 56 78', 'Tesla Model 3 Noire (AB-123-CD)');
 
-        echo "Course acceptée par Jean-Marc. Statut mis à jour.";
+        header('Location: index.php?action=suiviCourse&id=' . $courseId);
+        exit;
+    }
+
+    public function suiviCourse() {
+        $courseId = $_GET['id'] ?? null;
+
+        if (!$courseId || !isset($_SESSION['courses'][$courseId])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $course = $_SESSION['courses'][$courseId];
+
+        require_once __DIR__ . '/../views/suiviCourse.php';
     }
 }
