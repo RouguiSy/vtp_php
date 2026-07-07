@@ -1,0 +1,20 @@
+<?php
+
+session_start();
+
+if (!isset($_SESSION['courses'])) {
+    $_SESSION['courses'] = [];
+}
+
+require_once __DIR__ . '/controllers/courseControleur.php';
+
+$action = $_GET['action'] ?? 'saisirAdresses';
+
+$controleur = new CourseControleur();
+
+if ($action === 'saisirAdresses') {
+    $controleur->saisirAdresses();
+} else {
+    header('Location: index.php?action=saisirAdresses');
+    exit;
+}
