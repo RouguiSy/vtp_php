@@ -97,6 +97,15 @@ class CourseControleur {
             exit;
         }
 
-        echo "Course acceptée temporairement";
+        require_once __DIR__ . '/../services/verificationService.php';
+
+        if (!VerificationService::verifierDisponibiliteCourse($courseId)) {
+            $course = $_SESSION['courses'][$courseId];
+            $erreur = 'La course n\'est plus disponible.';
+            require_once __DIR__ . '/../views/notificationChauffeur.php';
+            return;
+        }
+
+        echo "Course disponible et acceptée temporairement";
     }
 }
