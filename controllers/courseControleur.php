@@ -33,4 +33,24 @@ class CourseControleur {
 
         require_once __DIR__ . '/../views/estimation.php';
     }
+
+    public function validerCommande() {
+        if (!isset($_SESSION['commandeEnCours'])) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        $commande = $_SESSION['commandeEnCours'];
+        $adresseDepart = trim($commande['adresseDepart'] ?? '');
+        $adresseArrivee = trim($commande['adresseArrivee'] ?? '');
+        $distance = $commande['distance'] ?? 0;
+        $prixEstime = $commande['prixEstime'] ?? 0;
+
+        if (empty($adresseDepart) || empty($adresseArrivee) || $distance <= 0 || $prixEstime <= 0) {
+            header('Location: index.php?action=saisirAdresses');
+            exit;
+        }
+
+        echo "Validation réussie";
+    }
 }

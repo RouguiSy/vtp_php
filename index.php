@@ -16,6 +16,8 @@ if ($action === 'saisirAdresses') {
     $controleur->saisirAdresses();
 } elseif ($action === 'calculerEstimation') {
     $controleur->calculerEstimation();
+} elseif ($action === 'validerCommande') {
+    $controleur->validerCommande();
 } else {
     header('Location: index.php?action=saisirAdresses');
     exit;
